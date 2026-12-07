@@ -1,102 +1,33 @@
 # Heart Disease Prediction App
 
-This project focuses on predicting the presence of heart disease in patients using machine learning techniques. It is built using Python and integrates data preprocessing, model training, evaluation, and a user-friendly interface through Streamlit for real-time predictions.
+Seven classifiers compared on the UCI heart disease dataset, with the best model deployed as a Streamlit app for real-time prediction.
 
-## 💡 Objective
-To develop a predictive model that helps in early detection of heart disease based on clinical parameters.
+## Result
 
-## 🧾 Dataset
-The dataset includes several medical attributes such as:
-- `age`: Age of the patient
-- `sex`: Sex (1 = male; 0 = female)
-- `cp`: Chest pain type
-- `trestbps`: Resting blood pressure
-- `chol`: Serum cholesterol
-- `fbs`: Fasting blood sugar
-- `restecg`: Resting electrocardiographic results
-- `thalach`: Maximum heart rate achieved
-- `exang`: Exercise-induced angina
-- `oldpeak`: ST depression
-- `slope`: Slope of the ST segment
-- `ca`: Number of major vessels
-- `thal`: Thalassemia
-  
-## 📁 Data Source
-- [UCI Heart Disease Dataset](https://archive.ics.uci.edu/ml/datasets/Heart+Disease) (or similar structured CSV)
-  
-## ⚙️ Technologies Used
-- Python
-- Pandas, NumPy
-- Matplotlib, Seaborn
-- Scikit-learn
-- CatBoost, XGBoost, Random Forest, Linear Regression
-- Streamlit (for UI)
-- MLflow (for experiment tracking)
+- Models compared: seven classifiers (Logistic Regression, Naive Bayes, SVM, KNN, Decision Tree, Random Forest, XGBoost), plus KMeans for unsupervised exploration
+- Best model: Naive Bayes (GaussianNB, `var_smoothing` 1e-09)
+- Accuracy before tuning: 90.16 percent (notebook 04)
+- Accuracy of the tuned model that ships in `Model/final_model.pkl`: 88.52 percent, with ROC AUC 90.84 (`Results/evaluation_metrics.txt`)
 
-## 🧪 ML Workflow
-- Data cleaning and preprocessing
-- Exploratory Data Analysis (EDA)
-- Feature engineering and selection
-- Training multiple ML models
-- Evaluating model performance (accuracy, confusion matrix, etc.)
-- Saving the best-performing model
-- Creating an interactive Streamlit web app for prediction
+## Repo layout
 
-## 📊 Models Used
-- Logistic Regression
-- Naive Bayes
-- SVM
-- KNN
-- Decision Tree
-- Random Forest
-- XGBoost
-- KMeans (Unsupervised)
+- `Data/` the raw dataset and the cleaned versions before and after feature selection
+- `notebooks/` preprocessing, PCA, feature selection, supervised learning, unsupervised learning, hyperparameter tuning
+- `Model/final_model.pkl` the saved pipeline
+- `Results/evaluation_metrics.txt` the metrics for the saved model
+- `Ui_&_Deployment/app.py` the Streamlit app
 
-## 📊 Streamlit UI
-A simple and intuitive web interface allows users to input clinical data and receive predictions on heart disease risk instantly.
+## Run it
 
-## Live Demo
+    pip install -r requirements.txt
+    streamlit run "Ui_&_Deployment/app.py"
 
-🖥️ You can try the live app here: [Heart Disease Prediction App on Streamlit](https://heart-disease-prediction-app14.streamlit.app/)
+The quotes matter: the folder name contains an ampersand.
 
+## Live app
 
-## 📁 Project Structure
-│── data/
+https://heart-disease-prediction-app14.streamlit.app/
 
-│ ├── heart_disease.csv
+## Stack
 
-│── notebooks/
-
-│ ├── 01_data_preprocessing.ipynb
-
-│ ├── 02_pca_analysis.ipynb
-
-│ ├── 03_feature_selection.ipynb
-
-│ ├── 04_supervised_learning.ipynb
-
-│ ├── 05_unsupervised_learning.ipynb
-
-│ ├── 06_hyperparameter_tuning.ipynb
-
-│── models/
-
-│ ├── final_model.pkl
-
-│── ui/
-
-│ ├── app.py (Streamlit UI)
-
-
-## 🚀 How to Run the App
-```bash
-pip install -r requirements.txt
-streamlit run ui_&_deployment/app.py
-```
-
-## 📌 Author
-Mahmoud Bayoumi – Data Scientist
-
-GitHub: [@MahmoudBayoumi](https://github.com/MahmoudBayoumi-AI)
-
-[LinkedIn](https://www.linkedin.com/in/mahmoud-bayoumi-4a989b320/)
+Python, pandas, NumPy, scikit-learn, XGBoost, CatBoost, MLflow, Streamlit, Matplotlib, Seaborn
